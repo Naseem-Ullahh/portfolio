@@ -134,7 +134,7 @@ function createShooter() {
  * 3. NAME TYPING EFFECT
  */
 const nameEl = document.getElementById("hero-name");
-"NASEEM".split("").forEach((ch, i) => {
+"NASEEM\u00A0ULLAH".split("").forEach((ch, i) => {
     const span = document.createElement("span");
     span.className = "char" + (i === 0 ? " ac" : "");
     span.textContent = ch;
