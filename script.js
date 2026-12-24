@@ -134,12 +134,25 @@ function createShooter() {
  * 3. NAME TYPING EFFECT
  */
 const nameEl = document.getElementById("hero-name");
-"NASEEM\u00A0ULLAH".split("").forEach((ch, i) => {
-    const span = document.createElement("span");
-    span.className = "char" + (i === 0 ? " ac" : "");
-    span.textContent = ch;
-    span.style.animationDelay = (0.5 + i * 0.09) + "s";
-    nameEl.appendChild(span);
+// Keep animated letters together as whole words at every viewport width.
+let charIndex = 0;
+let lastWord;
+"NASEEM ULLAH".split(" ").forEach((word, wordIndex) => {
+    if (wordIndex > 0) {
+        nameEl.appendChild(document.createTextNode(" "));
+        charIndex++;
+    }
+    const group = document.createElement("span");
+    group.className = "name-word";
+    word.split("").forEach(ch => {
+        const span = document.createElement("span");
+        span.className = "char" + (charIndex === 0 ? " ac" : "");
+        span.textContent = ch;
+        span.style.animationDelay = (0.5 + charIndex++ * 0.09) + "s";
+        group.appendChild(span);
+    });
+    nameEl.appendChild(group);
+    lastWord = group;
 });
 
 // Blinking cursor after name
@@ -151,7 +164,7 @@ setTimeout(() => {
     blink.style.opacity = "1"; 
     blink.style.transition = "opacity 0.3s"; 
 }, 1200);
-nameEl.appendChild(blink);
+lastWord.appendChild(blink);
 
 /**
  * 4. SYSTEM CLOCK & NAV SCROLL
